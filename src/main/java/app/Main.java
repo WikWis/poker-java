@@ -8,7 +8,12 @@ import poker.deck.base.Deck;
 
 public class Main {
     static void main() {
-        GameEngine engine = new GameEngine(new GameView(), new PlayerManager(new GameView()), new StandardDeck(Deck.ShortDeck));
+        GameEngine engine = GameEngine.builder()
+                .playerManager(new PlayerManager())
+                .view(new GameView())
+                .deck(new StandardDeck(Deck.ShortDeck))
+                .build();
+
         engine.start();
     }
 }

@@ -11,7 +11,8 @@ public class ShuffleState implements GameState {
         game.view().printDeck("Talia:\n", game.deck());
         game.deck().shuffle(new BaseShuffle());
         game.view().printDeck("Po tasowaniu:\n", game.deck());
+        System.out.print("\n");
 
-        game.setState(new DealingState());
+        game.setState(new InitPlayerState());
     }
 }

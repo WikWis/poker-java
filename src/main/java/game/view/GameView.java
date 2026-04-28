@@ -8,7 +8,7 @@ import java.util.Scanner;
 public class GameView {
 
     public void printStartGameMessage() {
-        System.out.println("******\tGra w pokera\t******");
+        System.out.println("******\tGra w pokera\t******\n");
     }
 
     public void printDeck(String message, Deck deck) {

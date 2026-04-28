@@ -9,7 +9,6 @@ public class DealingState implements GameState {
     @Override
     public void enter(GameEngine game) {
 
-        game.playerManager().initPlayers();
         Player player1 = game.playerManager().getPlayer1();
         Player player2 = game.playerManager().getPlayer2();
 

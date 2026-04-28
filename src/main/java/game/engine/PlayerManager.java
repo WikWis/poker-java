@@ -1,21 +1,15 @@
 package game.engine;
 
 import game.player.Player;
-import game.view.GameView;
 
 public class PlayerManager {
 
-    private final GameView view;
     private Player player1;
     private Player player2;
 
-    public PlayerManager(GameView view) {
-        this.view = view;
-    }
-
-    public void initPlayers() {
-        player1 = view.getPlayer();
-        player2 = view.getPlayer();
+    public void initPlayers(Player player1, Player player2) {
+        this.player1 = player1;
+        this.player2 = player2;
     }
 
     public Player getPlayer1() {

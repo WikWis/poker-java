@@ -6,6 +6,6 @@ import game.state.base.GameState;
 public class EndState implements GameState {
     @Override
     public void enter(GameEngine game) {
-        System.out.println("Gra zakończona!");
+        System.out.println("\nGra zakończona!");
     }
 }
