@@ -1,36 +1,45 @@
 package game.engine;
 
-import game.player.Player;
+import game.state.StartState;
+import game.state.base.GameState;
 import game.view.GameView;
-import poker.deck.StandardDeck;
 import poker.deck.base.Deck;
-import poker.shuffle.BaseShuffle;
 
 public class GameEngine {
 
-    public final GameView view;
-    public final Deck deck;
+    private final GameView view;
+    private final PlayerManager playerManager;
+    private final Deck deck;
 
-    public GameEngine(GameView view) {
+    private GameState state;
+
+    public GameEngine(GameView view, PlayerManager playerManager, Deck deck) {
         this.view = view;
-        this.deck = new StandardDeck(Deck.ShortDeck);
+        this.playerManager = playerManager;
+        this.deck = deck;
+
+        this.state = new StartState();
     }
 
-    public void run() {
-
-        view.printStartGameMessage();
-
-        view.printDeck("Talia:\n", deck);
-        deck.shuffle(new BaseShuffle());
-        view.printDeck("Po tasowaniu:\n", deck);
-
-        Player player1 = view.getPlayer();
-        Player player2 = view.getPlayer();
-
-        Dealer.deal(deck, player1, player2, 5);
-
-        view.printPlayerHand(player1);
-        view.printPlayerHand(player2);
-
+    public void start() {
+        state.enter(this);
     }
+
+    public void setState(GameState newState) {
+        this.state = newState;
+        this.state.enter(this);
+    }
+
+    public GameView view() {
+        return view;
+    }
+
+    public Deck deck() {
+        return deck;
+    }
+
+    public PlayerManager playerManager() {
+        return playerManager;
+    }
+
 }
