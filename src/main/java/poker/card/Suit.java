@@ -1,10 +1,10 @@
 package poker.card;
 
 public enum Suit {
-    Clubs("♣"),
-    Diamonds("♦"),
-    Hearts("♥"),
-    Spades("♠");
+    CLUBS("♣"),
+    DIAMONDS("♦"),
+    HEARTS("♥"),
+    SPADES("♠");
 
     public final String sign;
 
