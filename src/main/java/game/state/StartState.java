@@ -5,9 +5,9 @@ import game.state.base.GameState;
 
 public class StartState implements GameState {
     @Override
-    public void enter(GameEngine game) {
+    public void handle(GameEngine game) {
         game.view().printStartGameMessage();
 
-        game.setState(new ShuffleState());
+        game.setState(new InitPlayerState());
     }
 }

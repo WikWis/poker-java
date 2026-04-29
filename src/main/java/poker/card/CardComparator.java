@@ -1,6 +1,4 @@
-package poker.card.comparator;
-
-import poker.card.Card;
+package poker.card;
 
 import java.util.Comparator;
 

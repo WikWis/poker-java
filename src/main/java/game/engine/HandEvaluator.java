@@ -1,0 +1,144 @@
+package game.engine;
+
+import poker.card.Card;
+import poker.card.FaceCard;
+import poker.hand.HandType;
+
+import java.util.Map;
+import java.util.Set;
+import java.util.stream.Collectors;
+
+public class HandEvaluator {
+
+    public HandType evaluate(Set<Card> hand) {
+
+        if (isRoyalFlush(hand))
+            return HandType.ROYAL_FLUSH;
+
+        if (isStraightFlush(hand))
+            return HandType.STRAIGHT_FLUSH;
+
+        if (isFourOfAKind(hand))
+            return HandType.FOUR_OF_A_KIND;
+
+        if (isFullHouse(hand))
+            return HandType.FULL_HOUSE;
+
+        if (isFlush(hand))
+            return HandType.FLUSH;
+
+        if (isStraight(hand))
+            return HandType.STRAIGHT;
+
+        if (isThreeOfAKind(hand))
+            return HandType.THREE_OF_A_KIND;
+
+        if (isTwoPair(hand))
+            return HandType.TWO_PAIR;
+
+        if (isOnePair(hand))
+            return HandType.ONE_PAIR;
+
+        return HandType.HIGH_CARD;
+    }
+
+    private boolean isRoyalFlush(Set<Card> hand) {
+        Set<FaceCard> royal = Set.of(
+                FaceCard.TEN,
+                FaceCard.JACK,
+                FaceCard.QUEEN,
+                FaceCard.KING,
+                FaceCard.ACE
+        );
+
+        Set<FaceCard> faces = hand.stream()
+                .map(Card::faceCard)
+                .collect(Collectors.toSet());
+
+        return isFlush(hand) && faces.equals(royal);
+    }
+
+    private boolean isStraightFlush(Set<Card> hand) {
+        return isStraight(hand) && isFlush(hand);
+    }
+
+    private boolean isFourOfAKind(Set<Card> hand) {
+        Map<FaceCard, Long> counts =
+                hand.stream()
+                        .collect(Collectors.groupingBy(
+                                Card::faceCard,
+                                Collectors.counting()
+                        ));
+
+        int numberOfFaceCards = counts.size();
+
+        return numberOfFaceCards == 2 && counts.containsValue(4L) && counts.containsValue(1L);
+    }
+
+    private boolean isFullHouse(Set<Card> hand) {
+        Map<FaceCard, Long> counts =
+                hand.stream()
+                        .collect(Collectors.groupingBy(
+                                Card::faceCard,
+                                Collectors.counting()
+                        ));
+
+        int numberOfFaceCards = counts.size();
+
+        return numberOfFaceCards == 2 && counts.containsValue(3L) && counts.containsValue(2L);
+    }
+
+    private boolean isFlush(Set<Card> hand) {
+        return hand.stream()
+                .map(Card::suit)
+                .distinct()
+                .count() == 1;
+    }
+
+    public boolean isStraight(Set<Card> hand) {
+        Card firstElement = hand.stream().iterator().next();
+        int correctSum = 5 * firstElement.rank().value + 10;
+        int sum = hand.stream().map(card -> card.rank().value).reduce(0, Integer::sum);
+        return correctSum == sum;
+    }
+
+    private boolean isThreeOfAKind(Set<Card> hand) {
+        Map<FaceCard, Long> counts =
+                hand.stream()
+                        .collect(Collectors.groupingBy(
+                                Card::faceCard,
+                                Collectors.counting()
+                        ));
+
+        int numberOfFaceCards = counts.size();
+
+        return numberOfFaceCards == 3 && counts.containsValue(3L) && counts.containsValue(1L);
+    }
+
+    private boolean isTwoPair(Set<Card> hand) {
+        Map<FaceCard, Long> counts =
+                hand.stream()
+                        .collect(Collectors.groupingBy(
+                                Card::faceCard,
+                                Collectors.counting()
+                        ));
+
+        int numberOfFaceCards = counts.size();
+
+        return numberOfFaceCards == 3 && counts.containsValue(2L);
+    }
+
+    private boolean isOnePair(Set<Card> hand) {
+        Map<FaceCard, Long> counts =
+                hand.stream()
+                        .collect(Collectors.groupingBy(
+                                Card::faceCard,
+                                Collectors.counting()
+                        ));
+
+        int numberOfFaceCards = counts.size();
+
+        return numberOfFaceCards == 4 && counts.containsValue(2L);
+    }
+
+}

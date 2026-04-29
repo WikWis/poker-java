@@ -22,12 +22,12 @@ public class GameEngine {
     }
 
     public void start() {
-        state.enter(this);
+        state.handle(this);
     }
 
     public void setState(GameState newState) {
         this.state = newState;
-        this.state.enter(this);
+        this.state.handle(this);
     }
 
     public GameView view() {

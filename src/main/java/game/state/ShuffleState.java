@@ -6,13 +6,13 @@ import poker.shuffle.BaseShuffle;
 
 public class ShuffleState implements GameState {
     @Override
-    public void enter(GameEngine game) {
+    public void handle(GameEngine game) {
 
-        game.view().printDeck("Talia:\n", game.deck());
+        game.view().printDeck("\nTalia:\n", game.deck());
         game.deck().shuffle(new BaseShuffle());
         game.view().printDeck("Po tasowaniu:\n", game.deck());
         System.out.print("\n");
 
-        game.setState(new InitPlayerState());
+        game.setState(new DealingState());
     }
 }

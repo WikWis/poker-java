@@ -1,7 +1,7 @@
 package game.player;
 
 import poker.card.Card;
-import poker.card.comparator.CardComparator;
+import poker.card.CardComparator;
 
 import java.util.Set;
 import java.util.TreeSet;
