@@ -3,13 +3,12 @@ package game.state.diagnostic;
 import game.context.GameContext;
 import game.player.Player;
 import game.state.base.GameState;
-import game.state.standard.EndState;
-import game.state.standard.EvaluateGameResultState;
+import game.state.standard.EvaluateGameResult;
 import poker.card.Card;
 
 import java.util.List;
 
-public class CardDistributionState implements GameState {
+public class CardDistribution implements GameState {
     @Override
     public void handle(GameContext context) {
 
@@ -31,6 +30,6 @@ public class CardDistributionState implements GameState {
             player2.takeCard(card);
         }
 
-        context.setState(new EvaluateGameResultState());
+        context.setState(new EvaluateGameResult());
     }
 }

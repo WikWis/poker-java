@@ -4,7 +4,7 @@ import game.state.base.GameState;
 import game.context.GameContext;
 import poker.shuffle.StandardShuffle;
 
-public class ShuffleState implements GameState {
+public class ShuffleDeck implements GameState {
     @Override
     public void handle(GameContext context) {
 
@@ -13,6 +13,6 @@ public class ShuffleState implements GameState {
         context.view().printDeck("Po tasowaniu:\n", context.deck());
         System.out.print("\n");
 
-        context.setState(new DealingState());
+        context.setState(new DealCards());
     }
 }

@@ -1,7 +1,7 @@
 package game.state.opencards;
 
 import game.player.Player;
-import game.state.standard.EvaluateGameResultState;
+import game.state.standard.EvaluateGameResult;
 import game.state.base.GameState;
 import game.context.GameContext;
 import game.context.GameView;
@@ -10,7 +10,7 @@ import poker.deck.Deck;
 
 import java.util.List;
 
-public class ExchangeCardState implements GameState {
+public class ExchangeCards implements GameState {
     @Override
     public void handle(GameContext context) {
 
@@ -20,7 +20,7 @@ public class ExchangeCardState implements GameState {
         exchangeCards(player1, context.view(), context.deck());
         exchangeCards(player2, context.view(), context.deck());
 
-        context.setState(new EvaluateGameResultState());
+        context.setState(new EvaluateGameResult());
     }
 
     private void exchangeCards(Player player, GameView view, Deck deck) {

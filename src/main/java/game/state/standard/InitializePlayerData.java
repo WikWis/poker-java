@@ -3,9 +3,9 @@ package game.state.standard;
 import game.context.GameContext;
 import game.player.Player;
 import game.state.base.GameState;
-import game.state.flow.SelectGameModeState;
+import game.state.flow.SelectGameMode;
 
-public class InitPlayerState implements GameState {
+public class InitializePlayerData implements GameState {
     @Override
     public void handle(GameContext context) {
         Player player1 = context.view().getPlayer();
@@ -13,6 +13,6 @@ public class InitPlayerState implements GameState {
 
         context.playerManager().initPlayers(player1, player2);
 
-        context.setState(new SelectGameModeState());
+        context.setState(new SelectGameMode());
     }
 }

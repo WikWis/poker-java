@@ -1,7 +1,7 @@
 package game.engine;
 
 import game.context.PlayerManager;
-import game.state.standard.StartState;
+import game.state.standard.StartGame;
 import game.context.GameContext;
 import game.context.GameView;
 import poker.deck.Deck;
@@ -19,7 +19,7 @@ public class PokerGameEngine {
     }
 
     public void run() {
-        gameContext.setState(new StartState());
+        gameContext.setState(new StartGame());
     }
 
     public static Builder builder() {

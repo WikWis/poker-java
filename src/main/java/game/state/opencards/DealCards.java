@@ -5,7 +5,7 @@ import game.player.Player;
 import game.state.base.GameState;
 import game.context.GameContext;
 
-public class DealingState implements GameState {
+public class DealCards implements GameState {
     @Override
     public void handle(GameContext context) {
 
@@ -17,6 +17,6 @@ public class DealingState implements GameState {
         context.view().printHand(player1.name(), player1.hand());
         context.view().printHand(player2.name(), player2.hand());
 
-        context.setState(new ExchangeCardState());
+        context.setState(new ExchangeCards());
     }
 }

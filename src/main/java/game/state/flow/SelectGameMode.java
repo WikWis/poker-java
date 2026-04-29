@@ -2,10 +2,10 @@ package game.state.flow;
 
 import game.context.GameContext;
 import game.state.base.GameState;
-import game.state.diagnostic.PresentDeckState;
-import game.state.opencards.ShuffleState;
+import game.state.diagnostic.PresentDeck;
+import game.state.opencards.ShuffleDeck;
 
-public class SelectGameModeState implements GameState {
+public class SelectGameMode implements GameState {
     @Override
     public void handle(GameContext context) {
 
@@ -13,12 +13,12 @@ public class SelectGameModeState implements GameState {
         GameMode gameMode = context.view().getGameMode();
 
         if (gameMode.equals(GameMode.OPEN_CARDS)) {
-            context.setState(new ShuffleState());
+            context.setState(new ShuffleDeck());
             return;
         }
 
         if (gameMode.equals(GameMode.DIAGNOSTICS)) {
-            context.setState(new PresentDeckState());
+            context.setState(new PresentDeck());
         }
 
     }

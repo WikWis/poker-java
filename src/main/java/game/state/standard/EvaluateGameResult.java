@@ -9,7 +9,7 @@ import poker.hand.HandEvaluator;
 import poker.hand.HandType;
 import poker.hand.StandardHandEvaluator;
 
-public class EvaluateGameResultState implements GameState {
+public class EvaluateGameResult implements GameState {
     @Override
     public void handle(GameContext context) {
 
@@ -28,7 +28,7 @@ public class EvaluateGameResultState implements GameState {
         context.view().printGameResult(player1.name(), player1HandType, player1.hand());
         context.view().printGameResult(player2.name(), player2HandType, player2.hand());
 
-        context.setState(new EndState());
+        context.setState(new EndGame());
     }
 
     private void handleResult(GameResult result, String player1Name, String player2Name) {
