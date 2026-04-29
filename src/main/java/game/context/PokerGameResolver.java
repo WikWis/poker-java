@@ -5,9 +5,9 @@ import poker.hand.HandEvaluator;
 import poker.hand.HandType;
 import poker.hand.StandardHandEvaluator;
 
-public class WinnerDetector {
+public class PokerGameResolver {
 
-    public GameResult getWinner(Player player1, Player player2) {
+    public GameResult resolve(Player player1, Player player2) {
         HandEvaluator evaluator = new StandardHandEvaluator();
 
         HandType player1HandType = evaluator.evaluate(player1.hand());
