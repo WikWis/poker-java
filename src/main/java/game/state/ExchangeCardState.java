@@ -19,7 +19,7 @@ public class ExchangeCardState implements GameState {
         exchangeCards(player1, context.view(), context.deck());
         exchangeCards(player2, context.view(), context.deck());
 
-        context.setState(new EvaluateHandState());
+        context.setState(new EvaluateGameResultState());
     }
 
     private void exchangeCards(Player player, GameView view, Deck deck) {
@@ -37,7 +37,7 @@ public class ExchangeCardState implements GameState {
             player.exchangeCard(cardIds.get(i), newCards.get(i));
         }
 
-        view.printPlayerHand(player);
+        view.printHand(player.name(), player.hand());
     }
 
 }

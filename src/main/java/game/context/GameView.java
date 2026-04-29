@@ -1,11 +1,14 @@
 package game.context;
 
 import game.player.Player;
+import poker.card.Card;
 import poker.deck.Deck;
+import poker.hand.HandType;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
+import java.util.Set;
 
 public class GameView {
 
@@ -17,17 +20,16 @@ public class GameView {
         System.out.println(message + deck.toString());
     }
 
-    public void printPlayerHand(Player player) {
-        String cardFaceCard = String.join(", ",
-                player.hand().stream()
-                        .map(Object::toString)
-                        .toList()
-        );
-        System.out.println("Karty gracza " + player.name() + ": [" + cardFaceCard + "]");
+    public void printHand(String playerName, Set<Card> hand) {
+        System.out.println("Karty gracza " + playerName+ ": " + hand);
     }
 
     public void printExchangeMessage(String playerName) {
-        System.out.println("\n***Ruch gracza " + playerName);
+        System.out.println("\n*** Ruch gracza " + playerName);
+    }
+
+    public void printGameResult(String playerName, HandType handType, Set<Card> hand) {
+        System.out.println("Wynika gracza: " + playerName + " to: " + handType + ". : " + hand);
     }
 
     public int getNumberToExchange() {

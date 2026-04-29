@@ -14,8 +14,8 @@ public class DealingState implements GameState {
 
         Dealer.deal(context.deck(), player1, player2, 5);
 
-        context.view().printPlayerHand(player1);
-        context.view().printPlayerHand(player2);
+        context.view().printHand(player1.name(), player1.hand());
+        context.view().printHand(player2.name(), player2.hand());
 
         context.setState(new ExchangeCardState());
     }
