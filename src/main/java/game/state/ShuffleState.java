@@ -1,18 +1,18 @@
 package game.state;
 
-import game.engine.GameEngine;
 import game.state.base.GameState;
+import game.context.GameContext;
 import poker.shuffle.StandardShuffle;
 
 public class ShuffleState implements GameState {
     @Override
-    public void handle(GameEngine game) {
+    public void handle(GameContext context) {
 
-        game.view().printDeck("\nTalia:\n", game.deck());
-        game.deck().shuffle(new StandardShuffle());
-        game.view().printDeck("Po tasowaniu:\n", game.deck());
+        context.view().printDeck("\nTalia:\n", context.deck());
+        context.deck().shuffle(new StandardShuffle());
+        context.view().printDeck("Po tasowaniu:\n", context.deck());
         System.out.print("\n");
 
-        game.setState(new DealingState());
+        context.setState(new DealingState());
     }
 }

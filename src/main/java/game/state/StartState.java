@@ -1,13 +1,13 @@
 package game.state;
 
-import game.engine.GameEngine;
 import game.state.base.GameState;
+import game.context.GameContext;
 
 public class StartState implements GameState {
     @Override
-    public void handle(GameEngine game) {
-        game.view().printStartGameMessage();
+    public void handle(GameContext context) {
+        context.view().printStartGameMessage();
 
-        game.setState(new InitPlayerState());
+        context.setState(new InitPlayerState());
     }
 }

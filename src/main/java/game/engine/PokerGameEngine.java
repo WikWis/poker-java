@@ -1,45 +1,25 @@
 package game.engine;
 
+import game.context.PlayerManager;
 import game.state.StartState;
-import game.state.base.GameState;
-import game.view.GameView;
+import game.context.GameContext;
+import game.context.GameView;
 import poker.deck.Deck;
 
-public class GameEngine {
+public class PokerGameEngine {
 
-    private final GameView view;
-    private final PlayerManager playerManager;
-    private final Deck deck;
+    private final GameContext gameContext;
 
-    private GameState state;
+    private PokerGameEngine(Builder builder) {
+        GameView view = builder.view;
+        PlayerManager playerManager = builder.playerManager;
+        Deck deck = builder.deck;
 
-    private GameEngine(Builder builder) {
-        this.view = builder.view;
-        this.playerManager = builder.playerManager;
-        this.deck = builder.deck;
-
-        this.state = new StartState();
+        this.gameContext = new GameContext(view, playerManager, deck);
     }
 
-    public void start() {
-        state.handle(this);
-    }
-
-    public void setState(GameState newState) {
-        this.state = newState;
-        this.state.handle(this);
-    }
-
-    public GameView view() {
-        return view;
-    }
-
-    public Deck deck() {
-        return deck;
-    }
-
-    public PlayerManager playerManager() {
-        return playerManager;
+    public void run() {
+        gameContext.setState(new StartState());
     }
 
     public static Builder builder() {
@@ -67,13 +47,13 @@ public class GameEngine {
             return this;
         }
 
-        public GameEngine build() {
+        public PokerGameEngine build() {
 
             if (atLeastOnFieldNull()) {
                 throw new IllegalStateException("All fields must be set");
             }
 
-            return new GameEngine(this);
+            return new PokerGameEngine(this);
         }
 
         private boolean atLeastOnFieldNull() {

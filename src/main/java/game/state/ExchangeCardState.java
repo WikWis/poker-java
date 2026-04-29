@@ -1,9 +1,9 @@
 package game.state;
 
-import game.engine.GameEngine;
 import game.player.Player;
 import game.state.base.GameState;
-import game.view.GameView;
+import game.context.GameContext;
+import game.context.GameView;
 import poker.card.Card;
 import poker.deck.Deck;
 
@@ -11,15 +11,15 @@ import java.util.List;
 
 public class ExchangeCardState implements GameState {
     @Override
-    public void handle(GameEngine game) {
+    public void handle(GameContext context) {
 
-        Player player1 = game.playerManager().getPlayer1();
-        Player player2 = game.playerManager().getPlayer2();
+        Player player1 = context.playerManager().getPlayer1();
+        Player player2 = context.playerManager().getPlayer2();
 
-        exchangeCards(player1, game.view(), game.deck());
-        exchangeCards(player2, game.view(), game.deck());
+        exchangeCards(player1, context.view(), context.deck());
+        exchangeCards(player2, context.view(), context.deck());
 
-        game.setState(new EvaluateHandState());
+        context.setState(new EvaluateHandState());
     }
 
     private void exchangeCards(Player player, GameView view, Deck deck) {

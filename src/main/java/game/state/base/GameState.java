@@ -1,7 +1,7 @@
 package game.state.base;
 
-import game.engine.GameEngine;
+import game.context.GameContext;
 
 public interface GameState {
-    void handle(GameEngine game);
+    void handle(GameContext game);
 }

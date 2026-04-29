@@ -1,19 +1,19 @@
 package app;
 
-import game.engine.GameEngine;
-import game.engine.PlayerManager;
-import game.view.GameView;
+import game.engine.PokerGameEngine;
+import game.context.PlayerManager;
+import game.context.GameView;
 import poker.deck.ShortDeck;
 
 public class Main {
     static void main() {
 
-        GameEngine engine = GameEngine.builder()
+        PokerGameEngine game = PokerGameEngine.builder()
                 .playerManager(new PlayerManager())
                 .view(new GameView())
                 .deck(new ShortDeck())
                 .build();
 
-        engine.start();
+        game.run();
     }
 }

@@ -1,22 +1,22 @@
 package game.state;
 
-import game.engine.Dealer;
-import game.engine.GameEngine;
+import game.context.Dealer;
 import game.player.Player;
 import game.state.base.GameState;
+import game.context.GameContext;
 
 public class DealingState implements GameState {
     @Override
-    public void handle(GameEngine game) {
+    public void handle(GameContext context) {
 
-        Player player1 = game.playerManager().getPlayer1();
-        Player player2 = game.playerManager().getPlayer2();
+        Player player1 = context.playerManager().getPlayer1();
+        Player player2 = context.playerManager().getPlayer2();
 
-        Dealer.deal(game.deck(), player1, player2, 5);
+        Dealer.deal(context.deck(), player1, player2, 5);
 
-        game.view().printPlayerHand(player1);
-        game.view().printPlayerHand(player2);
+        context.view().printPlayerHand(player1);
+        context.view().printPlayerHand(player2);
 
-        game.setState(new ExchangeCardState());
+        context.setState(new ExchangeCardState());
     }
 }

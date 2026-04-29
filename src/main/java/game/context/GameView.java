@@ -1,4 +1,4 @@
-package game.view;
+package game.context;
 
 import game.player.Player;
 import poker.deck.Deck;
