@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-public class BaseShuffle implements Shuffle {
+public class StandardShuffle implements Shuffle {
     @Override
     public List<Card> shuffle(List<Card> cards) {
         List<Card> copy = new ArrayList<>(cards);

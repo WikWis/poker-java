@@ -1,15 +1,14 @@
-package game.engine;
+package poker.hand;
 
 import poker.card.Card;
 import poker.card.FaceCard;
-import poker.hand.HandType;
 
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-public class HandEvaluator {
+public class StandardHandEvaluator implements HandEvaluator {
 
     public HandType evaluate(Set<Card> hand) {
 

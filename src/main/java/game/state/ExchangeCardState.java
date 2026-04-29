@@ -5,7 +5,7 @@ import game.player.Player;
 import game.state.base.GameState;
 import game.view.GameView;
 import poker.card.Card;
-import poker.deck.base.Deck;
+import poker.deck.Deck;
 
 import java.util.List;
 

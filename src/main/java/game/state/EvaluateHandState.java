@@ -1,7 +1,8 @@
 package game.state;
 
 import game.engine.GameEngine;
-import game.engine.HandEvaluator;
+import poker.hand.HandEvaluator;
+import poker.hand.StandardHandEvaluator;
 import game.state.base.GameState;
 import poker.card.Card;
 import poker.hand.HandType;
@@ -11,7 +12,7 @@ import java.util.Set;
 public class EvaluateHandState implements GameState {
     @Override
     public void handle(GameEngine game) {
-        HandEvaluator evaluator = new HandEvaluator();
+        HandEvaluator evaluator = new StandardHandEvaluator();
 
         Set<Card> hand1 = game.playerManager().getPlayer1().hand();
         Set<Card> hand2 = game.playerManager().getPlayer1().hand();

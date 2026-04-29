@@ -1,7 +1,7 @@
 package game.view;
 
 import game.player.Player;
-import poker.deck.base.Deck;
+import poker.deck.Deck;
 
 import java.util.ArrayList;
 import java.util.List;

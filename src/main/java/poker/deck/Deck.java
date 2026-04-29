@@ -1,4 +1,4 @@
-package poker.deck.base;
+package poker.deck;
 
 import poker.card.FaceCard;
 import poker.card.Rank;
@@ -20,7 +20,7 @@ public interface Deck {
     int size();
 
     // (9, 10, Jack, Queen, King, Ace)
-    List<Card> ShortDeck = new ArrayList<>(List.of(
+    List<Card> SHORT_DECK_CARDS = new ArrayList<>(List.of(
             // Clubs
             new Card(Suit.CLUBS, FaceCard.NINE, Rank.NINE),
             new Card(Suit.CLUBS, FaceCard.TEN, Rank.TEN),

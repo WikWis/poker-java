@@ -3,7 +3,7 @@ package game.engine;
 import game.state.StartState;
 import game.state.base.GameState;
 import game.view.GameView;
-import poker.deck.base.Deck;
+import poker.deck.Deck;
 
 public class GameEngine {
 

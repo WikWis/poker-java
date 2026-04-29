@@ -1,7 +1,6 @@
 package poker.deck;
 
 import poker.card.Card;
-import poker.deck.base.Deck;
 import poker.shuffle.Shuffle;
 
 import java.util.List;

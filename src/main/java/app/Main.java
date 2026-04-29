@@ -3,8 +3,7 @@ package app;
 import game.engine.GameEngine;
 import game.engine.PlayerManager;
 import game.view.GameView;
-import poker.deck.StandardDeck;
-import poker.deck.base.Deck;
+import poker.deck.ShortDeck;
 
 public class Main {
     static void main() {
@@ -12,7 +11,7 @@ public class Main {
         GameEngine engine = GameEngine.builder()
                 .playerManager(new PlayerManager())
                 .view(new GameView())
-                .deck(new StandardDeck(Deck.ShortDeck))
+                .deck(new ShortDeck())
                 .build();
 
         engine.start();

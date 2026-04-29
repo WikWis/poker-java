@@ -1,7 +1,7 @@
 package game.engine;
 
 import game.player.Player;
-import poker.deck.base.Deck;
+import poker.deck.Deck;
 
 public class Dealer {
 
