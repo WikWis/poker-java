@@ -3,6 +3,8 @@ package game.view;
 import game.player.Player;
 import poker.deck.base.Deck;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Scanner;
 
 public class GameView {
@@ -22,6 +24,30 @@ public class GameView {
                         .toList()
         );
         System.out.println("Karty gracza " + player.name() + ": [" + cardFaceCard + "]");
+    }
+
+    public void printExchangeMessage(String playerName) {
+        System.out.println("\n***Ruch gracza " + playerName);
+    }
+
+    public int getNumberToExchange() {
+        Scanner scanner = new Scanner(System.in);
+        System.out.print("Podaj liczbę kart do wymiany: ");
+        return scanner.nextInt();
+    }
+
+    public List<Integer> getCardIdListToExchange(int numberToExchange) {
+        Scanner scanner = new Scanner(System.in);
+        List<Integer> list = new ArrayList<>();
+
+        System.out.println("Wskaż karty do wymiany: ");
+
+        for (int i = 0; i < numberToExchange; i++) {
+            int number = scanner.nextInt();
+            list.add(number);
+        }
+
+        return list;
     }
 
     public Player getPlayer() {

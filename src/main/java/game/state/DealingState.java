@@ -17,6 +17,6 @@ public class DealingState implements GameState {
         game.view().printPlayerHand(player1);
         game.view().printPlayerHand(player2);
 
-        game.setState(new EndState());
+        game.setState(new ExchangeCardState());
     }
 }

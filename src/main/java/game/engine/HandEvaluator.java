@@ -4,6 +4,7 @@ import poker.card.Card;
 import poker.card.FaceCard;
 import poker.hand.HandType;
 
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -95,11 +96,18 @@ public class HandEvaluator {
                 .count() == 1;
     }
 
+    // https://forumserver.twoplustwo.com/32/beginners-general-questions/easy-algorithm-straights-1777917/
     public boolean isStraight(Set<Card> hand) {
-        Card firstElement = hand.stream().iterator().next();
-        int correctSum = 5 * firstElement.rank().value + 10;
-        int sum = hand.stream().map(card -> card.rank().value).reduce(0, Integer::sum);
-        return correctSum == sum;
+        List<Integer> ranks = hand.stream()
+                .map(card -> card.rank().value)
+                .distinct()
+                .sorted()
+                .toList();
+
+        if (ranks.size() != 5)
+            return false;
+
+        return ranks.get(4) - ranks.get(0) == 4;
     }
 
     private boolean isThreeOfAKind(Set<Card> hand) {
