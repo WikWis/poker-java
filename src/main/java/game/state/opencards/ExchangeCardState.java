@@ -1,6 +1,7 @@
-package game.state;
+package game.state.opencards;
 
 import game.player.Player;
+import game.state.standard.EvaluateGameResultState;
 import game.state.base.GameState;
 import game.context.GameContext;
 import game.context.GameView;

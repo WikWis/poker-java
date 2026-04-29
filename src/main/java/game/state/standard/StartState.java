@@ -1,7 +1,7 @@
-package game.state;
+package game.state.standard;
 
-import game.state.base.GameState;
 import game.context.GameContext;
+import game.state.base.GameState;
 
 public class StartState implements GameState {
     @Override

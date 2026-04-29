@@ -1,4 +1,4 @@
-package game.state;
+package game.state.opencards;
 
 import game.context.Dealer;
 import game.player.Player;

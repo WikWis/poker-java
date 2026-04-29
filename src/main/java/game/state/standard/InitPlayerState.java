@@ -1,8 +1,9 @@
-package game.state;
+package game.state.standard;
 
+import game.context.GameContext;
 import game.player.Player;
 import game.state.base.GameState;
-import game.context.GameContext;
+import game.state.flow.SelectGameModeState;
 
 public class InitPlayerState implements GameState {
     @Override
@@ -12,6 +13,6 @@ public class InitPlayerState implements GameState {
 
         context.playerManager().initPlayers(player1, player2);
 
-        context.setState(new ShuffleState());
+        context.setState(new SelectGameModeState());
     }
 }

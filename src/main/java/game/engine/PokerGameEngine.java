@@ -1,7 +1,7 @@
 package game.engine;
 
 import game.context.PlayerManager;
-import game.state.StartState;
+import game.state.standard.StartState;
 import game.context.GameContext;
 import game.context.GameView;
 import poker.deck.Deck;

@@ -3,5 +3,5 @@ package game.state.base;
 import game.context.GameContext;
 
 public interface GameState {
-    void handle(GameContext game);
+    void handle(GameContext context);
 }

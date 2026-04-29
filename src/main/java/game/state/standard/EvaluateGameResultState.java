@@ -1,4 +1,4 @@
-package game.state;
+package game.state.standard;
 
 import game.context.GameContext;
 import game.context.GameResult;

@@ -1,4 +1,4 @@
-package game.state;
+package game.state.opencards;
 
 import game.state.base.GameState;
 import game.context.GameContext;
